@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AntIsing.steady",
+    "AntIsing.side_law",
+    "AntIsing.room_law",
+    "AntIsing.charge_flat",
+    "AntIsing.exists_state",
+    "AntIsing.exists_marks",
+    "AntIsing.Torus.torus_law",
+    "AntIsing.Torus.blank_sector",
+    "AntIsing.Torus.rrrll_square_law",
+    "AntIsing.Sampling.uniform_stationary",
+    "AntIsing.Sampling.uniform_weight",
+    "AntIsing.Sampling.irreducible",
+    "AntIsing.Sampling.criterion",
+    "AntIsing.Sampling.cycle_criterion",
+    "AntIsing.Sampling.ising_of_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

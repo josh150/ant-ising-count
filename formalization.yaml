@@ -1,0 +1,263 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Counting an ant's states gives the Ising model",
+    "authors": [
+      "Josh Miller"
+    ],
+    "responsible_maintainers": [
+      "Josh Miller"
+    ],
+    "license": "MIT",
+    "description": "For a generalized Langton ant whose word has an even number of L, on any finite graph and on every torus with even sides, equal counting of the states with one odd vertex gives the ant's position an Ising two-point correlation. For the words with a letters R followed by two letters L, a stationary law shows the same visible picture as this count exactly when it adds marks at rate 1/(a+1) in every visible situation that occurs."
+  },
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "math.DS",
+      "math.PR"
+    ],
+    "msc2020": [
+      "82B20",
+      "37B15",
+      "60J10"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The argument, with a guide to the files",
+      "type": "original-proof",
+      "relationship": "other",
+      "location": "PROOF.md",
+      "note": "The count was proposed within Wander by Codex and derived again by Claude, a month after slow-ants published it. The sampling criterion was first proved by Codex. The Lean was written by Claude between 20 and 24 December 2026. New in this package: the theorem that a law passing the test has the Ising square probabilities."
+    },
+    {
+      "title": "Slow ants and the Ising model",
+      "authors": [
+        "rayhandestian"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/rayhandestian/slow-ants/tree/362ea7e0e731ffb04584599e8aca2f2d5facdd85",
+      "note": "Published 15 November 2026. docs/derivation.md, One parity, steps 1 to 3: the permutation, the conserved parity and the Ising count on any finite graph without self-loops, with a written proof. Step 4: the random walk with this stationary law. It has the count first. No Lean."
+    },
+    {
+      "title": "Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants",
+      "authors": [
+        "Hao Ke"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://doi.org/10.5281/zenodo.23844710",
+      "note": "The paragraph after equation (17), in Section 6, has the face parity for an even number of left turns."
+    },
+    {
+      "title": "Further Travels with My Ant",
+      "authors": [
+        "David Gale",
+        "Jim Propp",
+        "Scott Sutherland",
+        "Serge Troubetzkoy"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://arxiv.org/abs/math/9501233",
+      "note": "Section 4 uses a related parity of cells on diagonals."
+    },
+    {
+      "title": "Random even graphs",
+      "authors": [
+        "Geoffrey Grimmett",
+        "Svante Janson"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://doi.org/10.37236/135",
+      "note": "Theorem 1.7 is the high-temperature expansion of Ising correlations. The Lean here proves it separately."
+    },
+    {
+      "title": "ising-model",
+      "authors": [
+        "phasetr"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/phasetr/ising-model/tree/bb1a2dd19c8b70f33201daf130729ddb4790b66f",
+      "note": "correlation_high_temp_expansion_h_zero_closed is an earlier Lean proof of the expansion for simple graphs. Not used here."
+    },
+    {
+      "title": "Worm algorithms for classical statistical models",
+      "authors": [
+        "Nikolay Prokof'ev",
+        "Boris Svistunov"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://arxiv.org/abs/cond-mat/0103146",
+      "note": "A sampler with random steps for the same sets of bonds."
+    },
+    {
+      "title": "Rotor walks and Markov chains",
+      "authors": [
+        "Alexander E. Holroyd",
+        "James Propp"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://arxiv.org/abs/0904.4507",
+      "note": "Theorem 4: rotor walks on finite chains have the visit frequencies of the random walk. It does not apply to ants."
+    }
+  ],
+  "status": {
+    "scope": "Finite graphs, and tori with both sides even. The count is over all states of one charge and says nothing about a single ant. The words have an even number of L and fewer than half of the phases marked. The criterion is for a letters R followed by two letters L, with a at least 1, and for laws that are stationary on full states. Nothing is proved about infinite grids, and no particular ant is shown to pass the test.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex",
+          "Anthropic Claude Opus 5.5",
+          "Anthropic Claude Opus 5.6"
+        ],
+        "framework": "Josh Miller’s Wander project and release preparation",
+        "tool_setup": "Codex proposed the correspondence and first proved the criterion. Claude derived the count again, wrote the Lean and assembled this package.",
+        "prompting_notes": "Prove the finite Ising count and the sampling criterion in Lean, and prepare them as a separate project with full credit to earlier work.",
+        "cost": {
+          "wall_time": "not tracked",
+          "spend_usd": "not tracked",
+          "hardware": "Local Lean and remote inference"
+        }
+      }
+    ],
+    "notes": "Josh Miller directed the work and is responsible for the project. AI systems produced the mathematical arguments, the formalization and the package."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "OpenAI Codex",
+      "Anthropic Claude Opus 5.6 (separate sessions)",
+      "Anthropic Claude Fable 5.2"
+    ],
+    "notes": "Separate AI sessions checked the statements of the count, the torus law and the criterion on 21 and 22 December 2026, in the Lean files from which this package was made, and rebuilt those files. The package joins those files on one model of the ant and adds ising_of_rate. On 24 December 2026 a separate Claude Fable 5.2 session reviewed the assembled package: it compared the fifteen statements with the documents, tested them with its own programs and found no error in the theorems. It asked for repairs to the text, which were made. No person has reviewed the mathematics. The fifteen Challenge placeholders are intentional and are not part of the proof."
+  },
+  "fidelity": {
+    "divergences": "Graphs are called boards, vertices rooms and edges doors. Double edges, self-loops, graphs that are not connected and m = 0 are allowed. The clockwise order may be any permutation of the edge ends that keeps the vertex. On a torus with a side of length 2, two squares may share several bonds. Challenge.lean repeats Model.lean and the fifteen statements verbatim."
+  },
+  "alignment": {
+    "statements": [
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.steady",
+        "module": "Solution",
+        "status": "proved",
+        "note": "One move is a bijection of the states of charge {O} to themselves."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.side_law",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The probability of each edge end under equal counting, for any finite graph."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.room_law",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The probability of each vertex under equal counting, for any finite graph."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.charge_flat",
+        "module": "Solution",
+        "status": "proved",
+        "note": "With every phase equal and unmarked the charge is the ant's own vertex."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.exists_state",
+        "module": "Solution",
+        "status": "proved",
+        "note": "If O has an edge, some state has charge {O}."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.exists_marks",
+        "module": "Solution",
+        "status": "proved",
+        "note": "A word with an even number of L has marks that fit it with 2m < n, unless its parity marks are exactly half of the phases."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Torus.torus_law",
+        "module": "Solution",
+        "status": "proved",
+        "note": "On a torus with both sides even: steadiness, the law of the ant's square and the law of its site."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Torus.blank_sector",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The blank start is in the sector of its own square, if its phase is unmarked."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Torus.rrrll_square_law",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The square law for RRRLL with K = log(5/3)/2."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Sampling.uniform_stationary",
+        "module": "Solution",
+        "status": "proved",
+        "note": "Uniform counting on the sector is a stationary law."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Sampling.uniform_weight",
+        "module": "Solution",
+        "status": "proved",
+        "note": "Visible states have weight (1/(a+1)) to the number of marks under uniform counting."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Sampling.irreducible",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The matching random walk can go from any visible state of the sector to any other, for a at least 1."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Sampling.criterion",
+        "module": "Solution",
+        "status": "proved",
+        "note": "A stationary law in the sector has the visible law of uniform counting exactly when it adds marks with conditional probability 1/(a+1) in every visible state that occurs."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Sampling.cycle_criterion",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The criterion for equal time along one cycle."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "AntIsing.Sampling.ising_of_rate",
+        "module": "Solution",
+        "status": "proved",
+        "note": "A stationary law that passes the test gives the ant's square the Ising probabilities."
+      }
+    ]
+  }
+}

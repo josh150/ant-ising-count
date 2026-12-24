@@ -1,0 +1,18 @@
+Challenge.lean:329:8: warning: declaration uses `sorry`
+Challenge.lean:340:8: warning: declaration uses `sorry`
+Challenge.lean:346:8: warning: declaration uses `sorry`
+Challenge.lean:353:8: warning: declaration uses `sorry`
+Challenge.lean:360:8: warning: declaration uses `sorry`
+Challenge.lean:365:8: warning: declaration uses `sorry`
+Challenge.lean:386:8: warning: declaration uses `sorry`
+Challenge.lean:397:8: warning: declaration uses `sorry`
+Challenge.lean:415:8: warning: declaration uses `sorry`
+Challenge.lean:433:8: warning: declaration uses `sorry`
+Challenge.lean:439:8: warning: declaration uses `sorry`
+Challenge.lean:445:8: warning: declaration uses `sorry`
+Challenge.lean:453:8: warning: declaration uses `sorry`
+Challenge.lean:459:8: warning: declaration uses `sorry`
+Challenge.lean:472:8: warning: declaration uses `sorry`
+Dependency-only canonical Challenge compiled; fifteen intentional placeholders
+8 reported source dependencies belong to the pinned dependency closure or Lean core
+Challenge repeats Model.lean and the 15 proved statements, byte for byte

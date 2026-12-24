@@ -1,0 +1,39 @@
+Lean files tested, SHA-256:
+960edba87b62945aec5b0a1dec50816d6ce8f5aba274bde596323e7ed4ee9e9a  Chain.lean
+5f3846e29e71f7b99a0e76f1e5b3687280ed984831c50f0e1a6ada39bc0136d8  Challenge.lean
+8cf1541451fed15390a0c31b945f985a75a63017f5add5f698b7cbf3b924ca10  Connect.lean
+6f04430547f5c2d308851ea3739d4a4cbedd32d630fa716c89fbfce5ee1c1d25  Count.lean
+af2ca0206befe8769837c19178f207f6fad54441866e8ed9c6d89adb41e07c62  Criterion.lean
+a092fa06ce63770e5ec7eadd428f79ed90cdee848c3a116662a6f49730cde688  Examples.lean
+3d34c03b6590063fabe82a98b9a236272fed467ff8984c73c39f8b60d13ec062  Follow.lean
+450bb8b237645e216fcf5820fe9db253f7e540d177373ac390c540526e2d44c2  Model.lean
+47a2506f1e6c16c2e799bc9b1af586d365f9c99c7d695151caeefc44358b6148  Solution.lean
+34000aca1200fcf2b7302bcbcbfdf716fb29d4714134fe04777ffa60b313ab40  Torus.lean
+772285e43d90862173e636345524c0a85595c40d6cf47abbc988f6f961038fa5  scripts/Trace.lean
+
+sh replay.sh, from its last build line:
+Build completed successfully (6700 jobs).
+'AntIsing.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.side_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.room_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.charge_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.exists_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.exists_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Torus.torus_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Torus.blank_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Torus.rrrll_square_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Sampling.uniform_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Sampling.uniform_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Sampling.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Sampling.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Sampling.cycle_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AntIsing.Sampling.ising_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed all 9 modules
+All 15 axiom reports and 9 proof sources passed
+Lean and Python agree on five runs (1801 states) and six full counts of states
+room, side, door and mark laws exact on 12 pairs of board and word (4 boards, 4 words), every state listed
+square and site laws exact on the 2x2, 2x4 and 4x4 tori; 4x4 RRRLL sector 71399282500 home 20064538628
+4x4 RRRLL sector: 16384 visible states, 71399282500 full states, home 0.281019
+blank 4x4 cycle: 12860 moves, 1068 visible states, home 0.318663, add-rate error 0.07076
+2x4 a=1: 13284 full states in 347 cycles, both sides agree on every cycle, both true on 0
+2x2 a=3: 2500 full states in 125 cycles, both sides agree on every cycle, both true on 0
